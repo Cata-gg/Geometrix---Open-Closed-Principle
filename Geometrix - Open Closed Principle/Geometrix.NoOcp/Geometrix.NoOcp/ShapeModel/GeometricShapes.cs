@@ -21,18 +21,6 @@ namespace RemoteLearning.Geometrix.NoOcp.ShapeModel
                         area += circle.Radius * circle.Radius * Math.PI;
                         break;
 
-                    case Triangle triangle:
-                        double semiPerimeter =
-                            (triangle.SideA + triangle.SideB + triangle.SideC) / 2;
-
-                        area += Math.Sqrt(
-                            semiPerimeter *
-                            (semiPerimeter - triangle.SideA) *
-                            (semiPerimeter - triangle.SideB) *
-                            (semiPerimeter - triangle.SideC));
-
-                        break;
-
                     default:
                         throw new Exception("Unknown shape.");
                 }
