@@ -13,7 +13,7 @@ namespace RemoteLearning.Geometrix.NoOcp
                 {
                     new Rectangle { Height = 4, Width = 7 },
                     new Circle { Radius = 5 },
-                    new Triangle { SideA = 3, SideB = 4 , SideC = 5 }
+                    new Triangle { SideA = 3, SideB = 4, SideC = 5 }
                 };
 
                 double area = geometricShapes.CalculateArea();

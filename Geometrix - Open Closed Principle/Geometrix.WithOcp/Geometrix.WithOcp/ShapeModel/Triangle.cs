@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace RemoteLearning.Geometrix.WithOcp.ShapeModel
 {
@@ -12,8 +10,17 @@ namespace RemoteLearning.Geometrix.WithOcp.ShapeModel
 
         public double CalculateArea()
         {
-            double semiPerimeter =
-                (SideA + SideB + SideC) / 2;
+            if (SideA <= 0 || SideB <= 0 || SideC <= 0)
+                throw new ArgumentException("Triangle sides must be positive.");
+
+            if (SideA + SideB <= SideC ||
+                SideA + SideC <= SideB ||
+                SideB + SideC <= SideA)
+            {
+                throw new ArgumentException("Invalid triangle sides.");
+            }
+
+            double semiPerimeter = (SideA + SideB + SideC) / 2;
 
             return Math.Sqrt(
                 semiPerimeter *
